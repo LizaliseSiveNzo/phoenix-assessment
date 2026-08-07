@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project Phoenix — Free Business Assessment</title>
+<meta name="description" content="A free 5-minute assessment. Tell us how your business runs and we'll show you exactly where tech and AI can give you time and money back." />
+<style>
+  :root{
+    --ink:#14161c; --muted:#5c6470; --line:#e6e8ec; --bg:#f6f7f9; --card:#ffffff;
+    --flame:#F5651E; --flame-2:#FF8A3D; --deep:#B01329; --dark:#171a21;
+    --ok:#0B6E4F; --radius:16px; --shadow:0 10px 30px rgba(20,22,28,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--flame)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 400px at 50% -10%, #2a2118 0%, var(--dark) 60%);color:#fff;text-align:center;padding:40px 20px 30px}
+  .hero img{width:96px;height:96px;filter:drop-shadow(0 6px 18px rgba(245,101,30,.35))}
+  .hero h1{font-size:26px;margin:14px 0 6px;font-weight:800;letter-spacing:-.01em}
+  .hero p{margin:0 auto;max-width:520px;color:#c9ced8;font-size:15px}
+  .badge{display:inline-block;margin-top:14px;background:rgba(245,101,30,.15);color:var(--flame-2);
+    border:1px solid rgba(245,101,30,.4);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.03em}
+
+  /* card + steps */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    margin:-24px auto 40px;padding:26px 24px 30px;max-width:680px}
+  .progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:22px}
+  .progress > span{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--flame),var(--flame-2));transition:width .35s ease}
+  .step{display:none} .step.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .step h2{font-size:19px;margin:0 0 4px} .step .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  label{display:block;font-weight:650;font-size:14px;margin:16px 0 6px}
+  .req{color:var(--deep)}
+  input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);
+    border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:88px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--flame);box-shadow:0 0 0 3px rgba(245,101,30,.14)}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:5px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}.row > div{flex:1;min-width:180px}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+  .btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:13px 22px;cursor:pointer;transition:transform .05s, background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(90deg,var(--flame),var(--flame-2));color:#fff;box-shadow:0 6px 16px rgba(245,101,30,.3)}
+  .btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+  .btn[disabled]{opacity:.6;cursor:not-allowed}
+  .err{color:var(--deep);font-size:13px;margin-top:10px;min-height:18px}
+
+  /* done */
+  .done{display:none;text-align:center;padding:14px 6px}
+  .done.active{display:block;animation:fade .3s ease}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:rgba(11,110,79,.1);color:var(--ok);
+    display:inline-flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:12px}
+  .done h2{margin:0 0 8px} .done p{color:var(--muted);max-width:460px;margin:0 auto 18px}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <img src="logo.svg" alt="Project Phoenix" />
+    <h1>Free 5-Minute Business Assessment</h1>
+    <p>Tell us how your business actually runs day to day. We'll send you a short report showing exactly where the right tools and AI can give you time — and money — back.</p>
+    <div class="badge">No cost · No obligation · Quick wins you can use this week</div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="progress"><span id="bar"></span></div>
+
+      <form id="assessment" novalidate>
+        <!-- STEP 1 -->
+        <section class="step active" data-step="1">
+          <h2>First, a bit about you</h2>
+          <p class="sub">So we know who to send the report to.</p>
+          <div class="row">
+            <div><label>Your name <span class="req">*</span></label><input name="contact_name" required /></div>
+            <div><label>Business name <span class="req">*</span></label><input name="business_name" required /></div>
+          </div>
+          <div class="row">
+            <div><label>Email <span class="req">*</span></label><input type="email" name="email" required /></div>
+            <div><label>Phone / WhatsApp</label><input name="phone" /></div>
+          </div>
+          <label>What does your business do? <span class="req">*</span></label>
+          <input name="industry" placeholder="e.g. driving school, physio practice, letting agency" required />
+          <label>How big is your team?</label>
+          <select name="team_size">
+            <option value="">Select…</option>
+            <option>Just me</option><option>2–10</option><option>11–50</option><option>50+</option>
+          </select>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" data-step="2">
+          <h2>How the work gets done</h2>
+          <p class="sub">Be honest — the messier the better. This is where the opportunities hide.</p>
+          <label>What tools or software do you use every day to run things?</label>
+          <textarea name="q_tools" placeholder="e.g. WhatsApp, Excel, Gmail, a booking app…"></textarea>
+          <label>What still runs on spreadsheets, WhatsApp, paper, or in someone's head?</label>
+          <textarea name="q_manual"></textarea>
+          <label>What's the single biggest headache in your workday right now? <span class="req">*</span></label>
+          <textarea name="q_headache" required></textarea>
+          <label>What repetitive task eats the most time each week — and roughly how many hours?</label>
+          <textarea name="q_repetitive" placeholder="e.g. quoting takes ~6 hrs/week"></textarea>
+          <label>Where do things fall through the cracks? (missed follow-ups, lost info, dropped enquiries)</label>
+          <textarea name="q_cracks"></textarea>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step" data-step="3">
+          <h2>Growth &amp; priorities</h2>
+          <p class="sub">Last few — then we'll get to work on your report.</p>
+          <label>When a new enquiry comes in, how fast do you respond? What happens to after-hours ones?</label>
+          <textarea name="q_leadresponse"></textarea>
+          <label>If you could automate or hand off one thing tomorrow, what would it be?</label>
+          <textarea name="q_automate"></textarea>
+          <label>The ONE thing that, if fixed, would change your week the most? <span class="req">*</span></label>
+          <textarea name="q_onething" required></textarea>
+          <label>Anything else we should know?</label>
+          <textarea name="q_other"></textarea>
+        </section>
+
+        <div class="err" id="err"></div>
+        <div class="nav">
+          <button type="button" class="btn btn-ghost" id="back" style="visibility:hidden">← Back</button>
+          <button type="button" class="btn btn-primary" id="next">Next →</button>
+        </div>
+      </form>
+
+      <!-- DONE -->
+      <div class="done" id="done">
+        <div class="tick">✓</div>
+        <h2>Thank you — we've got it.</h2>
+        <p>Your assessment is on its way. We'll review your answers and send a short report with your quick wins within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Project Phoenix · Your details are kept private and used only to prepare your assessment.</footer>
+
+<script>
+  // ---- CONFIG ----
+  const SUPABASE_URL  = "https://brnshmmsyfitmotauaud.supabase.co";
+  const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJybnNobW1zeWZpdG1vdGF1YXVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5NjAzMjgsImV4cCI6MjEwMTUzNjMyOH0.H327yv7ni0bJtEug5st2LnYoO8YRo3agDL1wWnNZGZ8";
+
+  const form = document.getElementById('assessment');
+  const steps = [...form.querySelectorAll('.step')];
+  const bar = document.getElementById('bar');
+  const backBtn = document.getElementById('back');
+  const nextBtn = document.getElementById('next');
+  const errEl = document.getElementById('err');
+  let i = 0;
+
+  function show(n){
+    steps.forEach((s,idx)=>s.classList.toggle('active', idx===n));
+    bar.style.width = ((n+1)/steps.length*100)+'%';
+    backBtn.style.visibility = n===0 ? 'hidden' : 'visible';
+    nextBtn.textContent = n===steps.length-1 ? 'Submit assessment' : 'Next →';
+    errEl.textContent='';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function validate(n){
+    const req = steps[n].querySelectorAll('[required]');
+    for(const el of req){
+      if(!el.value.trim()){ el.focus(); errEl.textContent='Please fill in the required fields (*) to continue.'; return false; }
+      if(el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)){ el.focus(); errEl.textContent='That email doesn’t look right.'; return false; }
+    }
+    return true;
+  }
+
+  backBtn.onclick = ()=>{ if(i>0){ i--; show(i);} };
+  nextBtn.onclick = async ()=>{
+    if(!validate(i)) return;
+    if(i < steps.length-1){ i++; show(i); return; }
+    await submit();
+  };
+
+  async function submit(){
+    nextBtn.disabled = true; backBtn.disabled = true; nextBtn.textContent = 'Sending…';
+    const fd = new FormData(form);
+    const answers = {};
+    const labels = {
+      q_tools:"Tools used daily", q_manual:"Runs on spreadsheets/WhatsApp/paper",
+      q_headache:"Biggest headache", q_repetitive:"Most time-consuming repetitive task",
+      q_cracks:"Where things fall through the cracks", q_leadresponse:"Enquiry response speed",
+      q_automate:"Would automate/hand off", q_onething:"The one thing to fix", q_other:"Anything else"
+    };
+    for(const k in labels){ answers[labels[k]] = (fd.get(k)||'').trim(); }
+    const payload = {
+      contact_name:(fd.get('contact_name')||'').trim(),
+      business_name:(fd.get('business_name')||'').trim(),
+      email:(fd.get('email')||'').trim(),
+      phone:(fd.get('phone')||'').trim(),
+      industry:(fd.get('industry')||'').trim(),
+      team_size:(fd.get('team_size')||'').trim(),
+      answers, source:'phoenix-assessment-web', user_agent:navigator.userAgent
+    };
+    try{
+      const res = await fetch(SUPABASE_URL + '/rest/v1/assessment_responses', {
+        method:'POST',
+        headers:{ 'apikey':SUPABASE_ANON, 'Authorization':'Bearer '+SUPABASE_ANON,
+          'Content-Type':'application/json', 'Prefer':'return=minimal' },
+        body: JSON.stringify(payload)
+      });
+      if(!res.ok){ throw new Error('HTTP '+res.status+' '+(await res.text())); }
+      form.style.display='none';
+      document.querySelector('.progress').style.display='none';
+      const done = document.getElementById('done'); done.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(e){
+      errEl.textContent = 'Something went wrong sending your answers. Please try again in a moment.';
+      nextBtn.disabled=false; backBtn.disabled=false; nextBtn.textContent='Submit assessment';
+      console.error(e);
+    }
+  }
+  show(0);
+</script>
+</body>
+</html>
